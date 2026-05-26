@@ -1,0 +1,14 @@
+[
+  {
+    "name": "o4-mini",
+    "model": {
+      "name": "o4-mini",
+      "format": "OpenAI",
+      "version": "2025-04-16"
+    },
+    "sku": {
+      "name": "GlobalStandard",
+      "capacity": 1
+    }
+  }
+]

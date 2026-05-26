@@ -1,0 +1,6 @@
+pyproject.toml
+cdr_basic_proj.egg-info/PKG-INFO
+cdr_basic_proj.egg-info/SOURCES.txt
+cdr_basic_proj.egg-info/dependency_links.txt
+cdr_basic_proj.egg-info/requires.txt
+cdr_basic_proj.egg-info/top_level.txt

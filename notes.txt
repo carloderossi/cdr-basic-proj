@@ -1,0 +1,32 @@
+## azd up --environment cdr-ai-foundry-starter-basic --no-prompt
+
+############## First run will need
+AZURE_ENV_NAME="cdr-ai-foundry-starter-basic"
+AZURE_LOCATION="swedencentral"
+AZURE_SUBSCRIPTION_ID="d1b6798c-2525-4e55-9959-8dbd1223b45b"
+
+either as parameters (--environment) or as environment variables.
+
+## azd down --force --purge
+
+AZD AUTH with certificate
+azd auth login --client-id "ce409596-224f-41dc-826c-71543047db80" --tenant-id "a5f0ccb1-b1de-4020-bb0e-c53e73b632e2" --client-certificate "C:\Carlo\Azure\certAuth\local\certs\azure\infracert_token.pem"
+
+  (!) Warning: Insufficient quota for model "o4-mini" (SKU: GlobalStandard) in swedencentral
+? Proceed with deployment despite the warnings above? Yes                                                                                                                       
+
+  You can view detailed progress in the Azure Portal:
+  https://portal.azure.com/#view/HubsExtension/DeploymentDetailsBlade/~/overview/id/%2Fsubscriptions%2F5269dec2-963e-4469-b7bc-305ac357f7c2%2Fproviders%2FMicrosoft.Resources%2Fdeployments%2Fcdr-ai-foundry-1779788337
+
+  (✓) Done: Resource group: rg-cdr-ai-foundry (4.456s)
+  (✓) Done: Foundry: ai-account-cdrfoundry26 (1m52.28s)
+  (✓) Done: Azure AI Services Model Deployment: ai-account-cdrfoundry26/o4-mini (6.867s)
+  (✓) Done: Foundry project connection: ai-account-cdrfoundry26/cdr-ai-foundry-proj/appi-connection (16.351s)
+  (✓) Done: Foundry project: ai-account-cdrfoundry26/cdr-ai-foundry-proj (14.883s)
+
+SUCCESS: Your application was provisioned and deployed to Azure in 2 minutes 46 seconds.
+  Provisioning: 3 minutes 9 seconds
+  Deploying:    less than a second
+PS C:\Carlo\Azure\AgentsFoundry\cdr-basic-proj> 
+
+  Resource Providers (subscription/settings/resource providers)

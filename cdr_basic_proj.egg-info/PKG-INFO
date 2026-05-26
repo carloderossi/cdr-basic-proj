@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: cdr-basic-proj
+Version: 0.1.0
+Summary: Agent demo using Microsoft Agent Framework and Microsoft Foundry
+Requires-Python: >=3.12
+Requires-Dist: azure-identity>=1.25.3
+Requires-Dist: python-dotenv>=1.2.2
+Requires-Dist: agent-framework-core>=1.0.1
+Requires-Dist: agent-framework-openai>=1.0.1
+Requires-Dist: agent-framework-foundry>=1.0.1
+Requires-Dist: agent-framework-foundry-hosting>=1.0.0a260420
+Requires-Dist: agent-framework-orchestrations>=1.0.0b260409
+Requires-Dist: azure-ai-projects>=2.1.0
+Requires-Dist: azure-search-documents>=11.6.0
+Requires-Dist: azure-monitor-opentelemetry>=1.8.7
+Requires-Dist: mcp>=1.27.0
+Requires-Dist: rich>=13.0.0
+Requires-Dist: azure-ai-evaluation[redteam]>=1.16.5
+Requires-Dist: locust>=2.31.0
+Requires-Dist: requests>=2.31.0
