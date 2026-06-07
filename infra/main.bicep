@@ -166,8 +166,11 @@ output AZURE_AI_PROJECT_NAME string = aiProject.outputs.projectName
 output AZURE_AI_PROJECT_ENDPOINT string = aiProject.outputs.AZURE_AI_PROJECT_ENDPOINT
 output AZURE_OPENAI_ENDPOINT string = aiProject.outputs.AZURE_OPENAI_ENDPOINT
 output AZURE_AI_OPENAI_ENDPOINT string = '${aiProject.outputs.AZURE_OPENAI_ENDPOINT}openai/v1'
+output AZURE_AI_OPENAI_SERVICE_ENDPOINT string = aiProject.outputs.aiServicesEndpoint
 output APPLICATIONINSIGHTS_CONNECTION_STRING string = aiProject.outputs.APPLICATIONINSIGHTS_CONNECTION_STRING
 output APPLICATIONINSIGHTS_RESOURCE_ID string = aiProject.outputs.APPLICATIONINSIGHTS_RESOURCE_ID
+
+output AZURE_AI_DEPLOYMENTS array = aiProject.outputs.deploymentNames
 
 // Dependent Resources and Connections
 

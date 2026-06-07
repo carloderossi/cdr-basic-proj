@@ -6,7 +6,7 @@ from azure.ai.projects import AIProjectClient
 from openai import AzureOpenAI, OpenAI
 from azure.identity import get_bearer_token_provider
 
-from env_utils import load_azdenv
+from env_utils import load_azdenv, get_deployment_name, get_openai_services_url
 
 import base64
 import json
@@ -21,10 +21,6 @@ def decode_jwt(token):
 # load_dotenv(override=True, dotenv_path="./local/.env") # override any Environment variable, avoid tenants confusions
 load_azdenv()
 
-azure_openai_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
-print(f"using OPENAI endpoint: '{azure_openai_endpoint}'")
-model_deployment = os.getenv("AZURE_AI_MODEL_DEPLOYMENT_NAME")
-
 # 1. Configuration
 #RESOURCE_GROUP_NAME = os.getenv("RESOURCE_GROUP")
 TENANT_ID = os.getenv("AZURE_TENANT_ID")
@@ -36,12 +32,10 @@ print(f"using CLIENT_ID: '{CLIENT_ID}'")
 
 CERT_PATH = Path(r"C:\Carlo\Azure\certAuth\local\certs\azure\clientcert_token.pem")
 print(f"using certificate from: '{CERT_PATH}'")
+print(f"AZURE_CLIENT_CERT_PATH: '{os.getenv("AZURE_CLIENT_CERT_PATH")}'")
 
-AZURE_OPENAI_ENDPOINT = azure_openai_endpoint 
-MODEL_DEPLOYMENT = model_deployment 
-print(f"using deployment: '{MODEL_DEPLOYMENT}'")
 PROJECT_ENDPOINT = os.getenv("AZURE_AI_PROJECT_ENDPOINT")     
-print(f"using Project Endpoint: '{PROJECT_ENDPOINT}'")
+print(f"Project Endpoint: '{PROJECT_ENDPOINT}'")
                     
 # 2. Initialize the Certificate Credential
 # This PEM contains both your RSA Private Key and Client Cert
@@ -61,8 +55,12 @@ print(f"Credential: {credential}")
 # print("Tenant ID:", claims.get("tid"))
 
 token_provider = get_bearer_token_provider(credential, "https://cognitiveservices.azure.com/.default")
-endpoint = AZURE_OPENAI_ENDPOINT + "/openai/v1"
-print(f"using OpenAI base_url: '{endpoint}'")
+
+endpoint = get_openai_services_url() # using OpenAI base_url: 'https://ai-account-vgpjg7gnjfkfa.services.ai.azure.com/openai/v1'
+print(f"using Azure Services base_url: '{endpoint}'")
+print(f"using Azure Services base_url: '{"https://ai-account-vgpjg7gnjfkfa.services.ai.azure.com/openai/v1"}'")
+print(f"using OpenAI base_url: '{os.environ["AZURE_AI_OPENAI_SERVICE_ENDPOINT"]}'")
+print(f"NOT using as base_url: '{os.environ["AZURE_AI_OPENAI_ENDPOINT"]}'")
 client = OpenAI(
     base_url=endpoint,
     api_key=token_provider
@@ -70,6 +68,8 @@ client = OpenAI(
 print(f"Client: {client}")
 print(f"Client: {client._client}")
 
+MODEL_DEPLOYMENT = get_deployment_name()
+print(f"using deployment: '{MODEL_DEPLOYMENT}'")
 response = client.responses.create(
     model=MODEL_DEPLOYMENT,
     input="List of past capitals of Brazil, and the years they were the capitals?",

@@ -6,7 +6,7 @@ param tags object = {}
 @description('Main location for the resources')
 param location string
 
-var resourceToken = uniqueString(subscription().id, resourceGroup().id, location)
+var resourceToken = 'pippocdr' // uniqueString(subscription().id, resourceGroup().id, location)
 
 @description('Name of the project')
 param aiFoundryProjectName string

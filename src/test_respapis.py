@@ -1,8 +1,7 @@
 from openai import OpenAI
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
-from dotenv import load_dotenv
-from env_utils import load_azdenv
+from env_utils import load_azdenv, get_deployment_name, get_openai_services_url
 import os
 
 def extract_text(resp):
@@ -21,20 +20,24 @@ load_azdenv()
 tenantid = os.environ["AZURE_TENANT_ID"]
 print(f"tenantid = {tenantid}")
 
-endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
-deployment_name = "o4-mini"
-token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+#endpoint = os.environ["AZURE_AI_OPENAI_ENDPOINT"]
+#endpoint = "https://ai-account-vgpjg7gnjfkfa.services.ai.azure.com/openai/v1"
+endpoint = get_openai_services_url()
+# deployment_name = "o4-mini"
+deployment_name = get_deployment_name()
 
+token_provider = get_bearer_token_provider(DefaultAzureCredential(), "https://ai.azure.com/.default")
+print(f"using OpenAI base_url: '{endpoint}'")
 client = OpenAI(
     base_url=endpoint,
     api_key=token_provider
 )
 
-# @duration("decorated")
+print(f"using deployment: '{deployment_name}'")
 response = client.responses.create(
     model=deployment_name,
     input="List of past capitals of Brazil, and the years they were the capitals?",
-    instructions="You are a helpful AI assistant that answers questions clearly and concisely.",
+    instructions="You are a knowledgeable AI assistant that answers questions clearly and concisely.",
     # temperature=0.8,  # Higher temperature for more creativity
     # max_output_tokens=500,  # Limit response length
     reasoning={"effort": "low"}

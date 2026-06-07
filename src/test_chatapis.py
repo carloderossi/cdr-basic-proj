@@ -1,14 +1,15 @@
 from openai import OpenAI
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider, InteractiveBrowserCredential
 from dotenv import load_dotenv
+from env_utils import load_azdenv, get_deployment_name
 import os
 
 ################## Completion APIs
-load_dotenv(override=True, dotenv_path="./local/.env")
+load_azdenv()
 
-endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+endpoint = os.environ["AZURE_AI_OPENAI_ENDPOINT"]
 print(f"OPENAI ENDPOINT='{endpoint}'")
-deployment_name = "o4-mini"
+deployment_name = get_deployment_name() # "o4-mini"
 tenantid = os.environ["AZURE_TENANT_ID"]
 print(f"tenantid = {tenantid}")
 # credential = InteractiveBrowserCredential(

@@ -1,5 +1,9 @@
 from pathlib import Path
 from dotenv import load_dotenv
+import json
+import os
+
+LOADED = False
 
 def find_project_root(start: Path, marker: str = ".azure") -> Path:
     current = start.resolve()
@@ -34,4 +38,19 @@ def load_azdenv():
 
     load_dotenv(dotenv_path=env_path, override=True)
     print(f"Succesfully loaded env from '{env_path}'.\n")
+    LOADED = True
 
+def get_deployment_name():
+    if not LOADED:
+        load_azdenv()
+    
+    deployments = json.loads(os.getenv("AZURE_AI_DEPLOYMENTS"))
+    # print(deployments)          # ['o4-mini']
+    deployment_name = deployments[0]
+    return deployment_name
+
+def get_openai_services_url():
+    if not LOADED:
+        load_azdenv()
+    
+    return "https://" + os.getenv("AZURE_AI_ACCOUNT_NAME") + ".services.ai.azure.com/openai/v1"
