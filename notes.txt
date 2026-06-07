@@ -12,8 +12,7 @@ either as parameters (--environment) or as environment variables.
 AZD AUTH with certificate
 azd auth login --client-id "ce409596-224f-41dc-826c-71543047db80" --tenant-id "a5f0ccb1-b1de-4020-bb0e-c53e73b632e2" --client-certificate "C:\Carlo\Azure\certAuth\local\certs\azure\infracert_token.pem"
 
-  (!) Warning: Insufficient quota for model "o4-mini" (SKU: GlobalStandard) in swedencentral
-? Proceed with deployment despite the warnings above? Yes                                                                                                                       
+# resource group's name = "rg-{AZURE_ENV_NAME}"
 
   You can view detailed progress in the Azure Portal:
   https://portal.azure.com/#view/HubsExtension/DeploymentDetailsBlade/~/overview/id/%2Fsubscriptions%2F5269dec2-963e-4469-b7bc-305ac357f7c2%2Fproviders%2FMicrosoft.Resources%2Fdeployments%2Fcdr-ai-foundry-1779788337
@@ -29,4 +28,27 @@ SUCCESS: Your application was provisioned and deployed to Azure in 2 minutes 46 
   Deploying:    less than a second
 PS C:\Carlo\Azure\AgentsFoundry\cdr-basic-proj> 
 
+(base) (cdr-basic-proj) PS C:\Carlo\Azure\AgentsFoundry\cdr-basic-proj> azd auth login --client-id "ce409596-224f-41dc-826c-71543047db80" --tenant-id "a5f0ccb1-b1de-4020-bb0e-c53e73b632e2" --client-certificate "C:\Carlo\Azure\certAuth\local\certs\azure\infracert_token.pem"     
+Logged in to Azure as (ce409596-224f-41dc-826c-71543047db80)
+(base) (cdr-basic-proj) PS C:\Carlo\Azure\AgentsFoundry\cdr-basic-proj> azd up
+
+Provisioning and deploying (azd up)
+Packaging overlaps with provisioning for faster execution.
+
+  You can view detailed progress in the Azure Portal:
+  https://portal.azure.com/#view/HubsExtension/DeploymentDetailsBlade/~/overview/id/%2Fsubscriptions%2F5269dec2-963e-4469-b7bc-305ac357f7c2%2Fproviders%2FMicrosoft.Resources%2Fdeployments%2Fcdr-ai-foundry-1780842294
+
+  (✓) Done: Resource group: rg-cdr-ai-foundry (4.432s)
+  (✓) Done: Foundry: ai-account-vgpjg7gnjfkfa (26.954s)
+  (✓) Done: Log Analytics workspace: logs-vgpjg7gnjfkfa (26.506s)
+  (✓) Done: Azure AI Services Model Deployment: ai-account-vgpjg7gnjfkfa/o4-mini (32.126s)
+  (✓) Done: Foundry project: ai-account-vgpjg7gnjfkfa/ai-project-cdr-ai-foundry (40.923s)
+  (✓) Done: Application Insights: appi-vgpjg7gnjfkfa (7.8s)
+  (✓) Done: Foundry project connection: ai-account-vgpjg7gnjfkfa/ai-project-cdr-ai-foundry/appi-connection (1.787s)
+
+SUCCESS: Your application was provisioned and deployed to Azure in 1 minute 32 seconds.
+  Provisioning: 1 minute 32 seconds
+  Deploying:    less than a second
+
   Resource Providers (subscription/settings/resource providers)
+

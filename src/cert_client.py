@@ -6,6 +6,8 @@ from azure.ai.projects import AIProjectClient
 from openai import AzureOpenAI, OpenAI
 from azure.identity import get_bearer_token_provider
 
+from env_utils import load_azdenv
+
 import base64
 import json
 
@@ -16,7 +18,8 @@ def decode_jwt(token):
     return json.loads(decoded)
 
 # load the .env file from root dir of this project
-load_dotenv(override=True, dotenv_path="./local/.env") # override any Environment variable, avoid tenants confusions
+# load_dotenv(override=True, dotenv_path="./local/.env") # override any Environment variable, avoid tenants confusions
+load_azdenv()
 
 azure_openai_endpoint = os.getenv("AZURE_OPENAI_ENDPOINT")
 print(f"using OPENAI endpoint: '{azure_openai_endpoint}'")
@@ -37,7 +40,7 @@ print(f"using certificate from: '{CERT_PATH}'")
 AZURE_OPENAI_ENDPOINT = azure_openai_endpoint 
 MODEL_DEPLOYMENT = model_deployment 
 print(f"using deployment: '{MODEL_DEPLOYMENT}'")
-PROJECT_ENDPOINT = os.getenv("FOUNDRY_PROJECT_ENDPOINT")     
+PROJECT_ENDPOINT = os.getenv("AZURE_AI_PROJECT_ENDPOINT")     
 print(f"using Project Endpoint: '{PROJECT_ENDPOINT}'")
                     
 # 2. Initialize the Certificate Credential
@@ -58,7 +61,8 @@ print(f"Credential: {credential}")
 # print("Tenant ID:", claims.get("tid"))
 
 token_provider = get_bearer_token_provider(credential, "https://cognitiveservices.azure.com/.default")
-endpoint = AZURE_OPENAI_ENDPOINT 
+endpoint = AZURE_OPENAI_ENDPOINT + "/openai/v1"
+print(f"using OpenAI base_url: '{endpoint}'")
 client = OpenAI(
     base_url=endpoint,
     api_key=token_provider

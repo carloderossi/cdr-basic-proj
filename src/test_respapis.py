@@ -2,6 +2,7 @@ from openai import OpenAI
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
 from dotenv import load_dotenv
+from env_utils import load_azdenv
 import os
 
 def extract_text(resp):
@@ -15,7 +16,8 @@ def extract_text(resp):
 
 
 ################## RESPONSES APIs
-load_dotenv(override=True, dotenv_path="./local/.env")
+## load_dotenv(override=True, dotenv_path="./local/.env")
+load_azdenv()
 tenantid = os.environ["AZURE_TENANT_ID"]
 print(f"tenantid = {tenantid}")
 
@@ -28,6 +30,7 @@ client = OpenAI(
     api_key=token_provider
 )
 
+# @duration("decorated")
 response = client.responses.create(
     model=deployment_name,
     input="List of past capitals of Brazil, and the years they were the capitals?",

@@ -165,6 +165,7 @@ output AZURE_AI_PROJECT_NAME string = aiProject.outputs.projectName
 // Endpoints
 output AZURE_AI_PROJECT_ENDPOINT string = aiProject.outputs.AZURE_AI_PROJECT_ENDPOINT
 output AZURE_OPENAI_ENDPOINT string = aiProject.outputs.AZURE_OPENAI_ENDPOINT
+output AZURE_AI_OPENAI_ENDPOINT string = '${aiProject.outputs.AZURE_OPENAI_ENDPOINT}openai/v1'
 output APPLICATIONINSIGHTS_CONNECTION_STRING string = aiProject.outputs.APPLICATIONINSIGHTS_CONNECTION_STRING
 output APPLICATIONINSIGHTS_RESOURCE_ID string = aiProject.outputs.APPLICATIONINSIGHTS_RESOURCE_ID
 
