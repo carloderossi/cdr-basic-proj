@@ -27,12 +27,12 @@ TENANT_ID = os.getenv("AZURE_TENANT_ID")
 print(f"using TENANT_ID: '{TENANT_ID}'")
 SUBSCRIPTION_ID = os.getenv("AZURE_SUBSCRIPTION_ID")
 print(f"using SUBSCRIPTION_ID: '{SUBSCRIPTION_ID}'")
-CLIENT_ID = os.getenv("AZURE_CLIENT_ID") # The ID for 'cdr-foundry-client'
+CLIENT_ID = os.getenv("CDR_CLIENT_ID") # The ID for 'cdr-foundry-client'
 print(f"using CLIENT_ID: '{CLIENT_ID}'")
 
-CERT_PATH = Path(r"C:\Carlo\Azure\certAuth\local\certs\azure\clientcert_token.pem")
+CERT_PATH = os.getenv("CDR_CLIENT_CERT_PATH")
+# Path(r"C:\Carlo\Azure\certAuth\local\certs\azure\clientcert_token.pem")
 print(f"using certificate from: '{CERT_PATH}'")
-print(f"AZURE_CLIENT_CERT_PATH: '{os.getenv("AZURE_CLIENT_CERT_PATH")}'")
 
 PROJECT_ENDPOINT = os.getenv("AZURE_AI_PROJECT_ENDPOINT")     
 print(f"Project Endpoint: '{PROJECT_ENDPOINT}'")
