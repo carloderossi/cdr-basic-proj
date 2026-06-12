@@ -18,3 +18,4 @@ Requires-Dist: rich>=13.0.0
 Requires-Dist: azure-ai-evaluation[redteam]>=1.16.5
 Requires-Dist: locust>=2.31.0
 Requires-Dist: requests>=2.31.0
+Requires-Dist: pycurl

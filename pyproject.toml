@@ -19,6 +19,7 @@ dependencies = [
     "azure-ai-evaluation[redteam]>=1.16.5",
     "locust>=2.31.0",
     "requests>=2.31.0",
+    "pycurl"
 ]
 
 [tool.uv]

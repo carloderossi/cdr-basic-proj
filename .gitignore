@@ -16,3 +16,7 @@
 uv.lock
 .venv
 local/
+
+PKG-INFO
+cdr_basic_proj.egg-info/PKG-INFO
+notes.txt

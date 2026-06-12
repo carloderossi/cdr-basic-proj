@@ -52,3 +52,226 @@ SUCCESS: Your application was provisioned and deployed to Azure in 1 minute 32 s
 
   Resource Providers (subscription/settings/resource providers)
 
+If deployment created later, it will break
+
+Find the Deployment
+az cognitiveservices account deployment list --name ai-account-vgpjg7gnjfkfa --resource-group rg-cdr-ai-foundry
+
+and run for each deployment name
+C:\Users\carlo>az cognitiveservices account deployment delete --resource-group %RG% --name %AOAI% --deployment-name="-1-mini-2025-04-14-ft-6dc1baeeb81c46499d253640db41ffa6-ft-travel"
+
+
+C:\Users\carlo>az cognitiveservices account deployment list --name ai-account-vgpjg7gnjfkfa --resource-group rg-cdr-ai-foundry
+[
+  {
+    "etag": "\"c764a4f0-fae8-4ef1-ad4a-2ccb15bfb708\"",
+    "id": "/subscriptions/5269dec2-963e-4469-b7bc-305ac357f7c2/resourceGroups/rg-cdr-ai-foundry/providers/Microsoft.CognitiveServices/accounts/ai-account-vgpjg7gnjfkfa/deployments/o4-mini",
+    "name": "o4-mini",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "area": "EUR",
+        "assistants": "false",
+        "chatCompletion": "true",
+        "responses": "true"
+      },
+      "capacitySettings": null,
+      "currentCapacity": 1,
+      "dynamicThrottlingEnabled": null,
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "o4-mini",
+        "publisher": null,
+        "source": null,
+        "sourceAccount": null,
+        "version": "2025-04-16"
+      },
+      "parentDeploymentName": null,
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "rateLimits": [
+        {
+          "count": 1.0,
+          "dynamicThrottlingEnabled": null,
+          "key": "request",
+          "matchPatterns": null,
+          "minCount": null,
+          "renewalPeriod": 60.0
+        },
+        {
+          "count": 1000.0,
+          "dynamicThrottlingEnabled": null,
+          "key": "token",
+          "matchPatterns": null,
+          "minCount": null,
+          "renewalPeriod": 60.0
+        }
+      ],
+      "scaleSettings": null,
+      "spilloverDeploymentName": null,
+      "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+    },
+    "resourceGroup": "rg-cdr-ai-foundry",
+    "sku": {
+      "capacity": 1,
+      "family": null,
+      "name": "GlobalStandard",
+      "size": null,
+      "tier": null
+    },
+    "systemData": {
+      "createdAt": "2026-06-09T07:01:32.574410+00:00",
+      "createdBy": "ce409596-224f-41dc-826c-71543047db80",
+      "createdByType": "Application",
+      "lastModifiedAt": "2026-06-09T07:01:32.574410+00:00",
+      "lastModifiedBy": "ce409596-224f-41dc-826c-71543047db80",
+      "lastModifiedByType": "Application"
+    },
+    "tags": null,
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  },
+  {
+    "etag": "\"bb612683-fa5f-4db1-bd3a-730e90b41ef2\"",
+    "id": "/subscriptions/5269dec2-963e-4469-b7bc-305ac357f7c2/resourceGroups/rg-cdr-ai-foundry/providers/Microsoft.CognitiveServices/accounts/ai-account-vgpjg7gnjfkfa/deployments/gpt-4.1-mini",
+    "name": "gpt-4.1-mini",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "area": "EUR",
+        "assistants": "true",
+        "chatCompletion": "true",
+        "responses": "true"
+      },
+      "capacitySettings": null,
+      "currentCapacity": 2500,
+      "dynamicThrottlingEnabled": null,
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "gpt-4.1-mini",
+        "publisher": null,
+        "source": null,
+        "sourceAccount": null,
+        "version": "2025-04-14"
+      },
+      "parentDeploymentName": null,
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "rateLimits": [
+        {
+          "count": 2500.0,
+          "dynamicThrottlingEnabled": null,
+          "key": "request",
+          "matchPatterns": null,
+          "minCount": null,
+          "renewalPeriod": 60.0
+        },
+        {
+          "count": 2500000.0,
+          "dynamicThrottlingEnabled": null,
+          "key": "token",
+          "matchPatterns": null,
+          "minCount": null,
+          "renewalPeriod": 60.0
+        }
+      ],
+      "scaleSettings": null,
+      "spilloverDeploymentName": null,
+      "versionUpgradeOption": "OnceNewDefaultVersionAvailable"
+    },
+    "resourceGroup": "rg-cdr-ai-foundry",
+    "sku": {
+      "capacity": 2500,
+      "family": null,
+      "name": "GlobalStandard",
+      "size": null,
+      "tier": null
+    },
+    "systemData": {
+      "createdAt": "2026-06-09T14:26:19.631360+00:00",
+      "createdBy": "cdr.ai103@outlook.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-06-09T14:26:19.631360+00:00",
+      "lastModifiedBy": "cdr.ai103@outlook.com",
+      "lastModifiedByType": "User"
+    },
+    "tags": null,
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  },
+  {
+    "etag": "\"feee35e5-821e-4a39-ada0-4fda85ae1cc3\"",
+    "id": "/subscriptions/5269dec2-963e-4469-b7bc-305ac357f7c2/resourceGroups/rg-cdr-ai-foundry/providers/Microsoft.CognitiveServices/accounts/ai-account-vgpjg7gnjfkfa/deployments/-1-mini-2025-04-14-ft-6dc1baeeb81c46499d253640db41ffa6-ft-travel",
+    "name": "-1-mini-2025-04-14-ft-6dc1baeeb81c46499d253640db41ffa6-ft-travel",
+    "properties": {
+      "callRateLimit": null,
+      "capabilities": {
+        "agentsV2": "true",
+        "area": "EUR",
+        "assistants": "true",
+        "chatCompletion": "true",
+        "responses": "true"
+      },
+      "capacitySettings": null,
+      "currentCapacity": 50,
+      "dynamicThrottlingEnabled": null,
+      "model": {
+        "callRateLimit": null,
+        "format": "OpenAI",
+        "name": "gpt-4.1-mini-2025-04-14.ft-6dc1baeeb81c46499d253640db41ffa6-ft-travel",
+        "publisher": null,
+        "source": null,
+        "sourceAccount": "/subscriptions/5269dec2-963e-4469-b7bc-305ac357f7c2/resourceGroups/rg-cdr-ai-foundry/providers/Microsoft.CognitiveServices/accounts/ai-account-vgpjg7gnjfkfa",
+        "version": "1"
+      },
+      "parentDeploymentName": null,
+      "provisioningState": "Succeeded",
+      "raiPolicyName": "Microsoft.DefaultV2",
+      "rateLimits": [
+        {
+          "count": 50.0,
+          "dynamicThrottlingEnabled": null,
+          "key": "request",
+          "matchPatterns": null,
+          "minCount": null,
+          "renewalPeriod": 60.0
+        },
+        {
+          "count": 50000.0,
+          "dynamicThrottlingEnabled": null,
+          "key": "token",
+          "matchPatterns": null,
+          "minCount": null,
+          "renewalPeriod": 60.0
+        }
+      ],
+      "scaleSettings": null,
+      "spilloverDeploymentName": null,
+      "versionUpgradeOption": "NoAutoUpgrade"
+    },
+    "resourceGroup": "rg-cdr-ai-foundry",
+    "sku": {
+      "capacity": 50,
+      "family": null,
+      "name": "DeveloperTier",
+      "size": null,
+      "tier": null
+    },
+    "systemData": {
+      "createdAt": "2026-06-09T15:29:12.670163+00:00",
+      "createdBy": "Finetune Automatically Deployed",
+      "createdByType": "Application",
+      "lastModifiedAt": "2026-06-09T15:29:12.670163+00:00",
+      "lastModifiedBy": "Finetune Automatically Deployed",
+      "lastModifiedByType": "Application"
+    },
+    "tags": null,
+    "type": "Microsoft.CognitiveServices/accounts/deployments"
+  }
+]
+
+SEARCH
+Microsoft.Search Provider
+Search Service Contributor to Agents' Identities
