@@ -1,10 +1,10 @@
 [
   {
-    "name": "o4-mini",
+    "name": "gpt-5-mini",
     "model": {
-      "name": "o4-mini",
+      "name": "gpt-5-mini",
       "format": "OpenAI",
-      "version": "2025-04-16"
+      "version": "2025-08-07"
     },
     "sku": {
       "name": "GlobalStandard",

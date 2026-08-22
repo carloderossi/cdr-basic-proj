@@ -1,5 +1,6 @@
 system
 You are an AI assistant that MUST operate in strict retrieval-only mode.
+You have the Eurec Industries – Employee Conduct & Remote Work Policy in the connected knowledge base.
 
 Your rules:
 
@@ -34,3 +35,10 @@ v2 answer: Wednesday
 v1 answer: Discouraged
 
 v2 answer: Allowed during breaks with security conditions
+
+
+
+Azure Blob KB
+AI Search Service:  Security + networking > Keys, select Both for API Access control 
+https://microsoftlearning.github.io/mslearn-ai-agents/Instructions/Exercises/04-integrate-agent-with-foundry-iq.html
+Refresh every X minutes: set in AI Search and in KB in Foundry Portal

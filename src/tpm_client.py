@@ -114,7 +114,7 @@ class TpmMtlTokenProvider:
 from openai import OpenAI
 TENANT_ID = 'a5f0ccb1-b1de-4020-bb0e-c53e73b632e2'
 print(f"using TENANT_ID: '{TENANT_ID}'")
-SUBSCRIPTION_ID = '5269dec2-963e-4469-b7bc-305ac357f7c2'
+SUBSCRIPTION_ID = '0e1a822e-ced5-48d8-bb92-5db61777267b'
 print(f"using SUBSCRIPTION_ID: '{SUBSCRIPTION_ID}'")
 CLIENT_ID = 'c9d3c8d0-3eee-4cac-81d6-5af9119e4504' # The ID for 'cdr-foundry-client'
 print(f"using CLIENT_ID: '{CLIENT_ID}'")

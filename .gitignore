@@ -20,3 +20,5 @@ local/
 PKG-INFO
 cdr_basic_proj.egg-info/PKG-INFO
 notes.txt
+src/certhc.py
+src/tpm_client.py
